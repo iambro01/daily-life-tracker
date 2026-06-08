@@ -1,0 +1,421 @@
+/* Minimal 2D Style Variables */
+:root {
+  --bg-color: #07080b;
+  --card-bg: #0e1014;
+  --card-border: #1a1c22;
+  --input-bg: #13151a;
+  --text-main: #f1f3f5;
+  --text-muted: #6c757d;
+  --accent-gold: #e0e0e2;
+  --color-green: #ffffff;
+  --color-red: #ffffff;
+  
+  /* Smooth, low-intensity glows */
+  --glow-gold: 0 0 16px rgba(255, 255, 255, 0.05);
+  
+  --font-family: 'Outfit', sans-serif;
+  --header-height: 80px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding-top: calc(var(--header-height) + 20px);
+  padding-bottom: 40px;
+  overflow-y: auto;
+}
+
+/* 2D Flat Icon styles */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+  font-size: 20px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.custom-emoji-icon {
+  font-size: 18px;
+  display: inline-block;
+  vertical-align: middle;
+  filter: grayscale(1) contrast(1.15);
+  opacity: 0.85;
+}
+
+.btn-icon-flat {
+  font-size: 16px !important;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Capsule Header */
+.capsule-header {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1000px;
+  height: 60px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 1000;
+}
+
+.header-logo {
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  background: var(--input-bg);
+  padding: 3px;
+  border-radius: 24px;
+  border: 1px solid var(--card-border);
+}
+
+.nav-btn {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 400;
+  padding: 8px 16px;
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-btn:hover:not(.active) {
+  color: var(--text-main);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.nav-btn.active {
+  background: var(--text-main);
+  color: #000;
+  font-weight: 500;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-email {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.logout-btn {
+  background: transparent;
+  color: var(--color-red);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-family: var(--font-family);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--color-red);
+}
+
+/* Points Banner (Flat layout) */
+.main-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.points-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  padding: 24px 32px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.level-showcase {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.level-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--input-bg);
+  border: 2px solid var(--accent-gold);
+  color: var(--accent-gold);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 600;
+  box-shadow: var(--glow-gold);
+}
+
+.level-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.level-title {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.level-desc {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-top: 2px;
+}
+
+.xp-progress-container {
+  flex: 1;
+  min-width: 280px;
+}
+
+.xp-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.xp-current {
+  color: var(--text-main);
+}
+
+.xp-percent {
+  color: var(--accent-gold);
+}
+
+.xp-bar-bg {
+  height: 8px;
+  background: var(--input-bg);
+  border-radius: 4px;
+  border: 1px solid var(--card-border);
+  overflow: hidden;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: var(--accent-gold);
+  border-radius: 4px;
+  transition: width 0.8s ease-out;
+}
+
+/* Cards styling */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  border-left: 2px solid var(--accent-gold);
+  padding-left: 10px;
+}
+
+/* Quests Grid */
+.points-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+/* Quests List (Flat 2D rows) */
+.quests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quest-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.quest-item.completed {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.quest-item.completed .quest-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.quest-item.completed .quest-status-icon {
+  color: var(--color-green);
+}
+
+.quest-status-icon {
+  font-size: 16px;
+}
+
+.quest-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+}
+
+.quest-title {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.quest-reward {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-gold);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.quest-item.completed .quest-reward {
+  color: var(--text-muted);
+  background: var(--card-bg);
+  border-color: var(--card-border);
+}
+
+/* Achievements Grid (Flat Outline Badges) */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.achievement-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 16px 12px;
+  transition: border-color 0.2s;
+}
+
+/* Locked badge is translucent, dashed border */
+.achievement-badge.locked {
+  opacity: 0.3;
+  border-style: dashed;
+}
+
+/* Unlocked badge has soft border and faint glow */
+.achievement-badge.unlocked {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: var(--glow-gold);
+}
+
+.achievement-badge.unlocked:hover {
+  border-color: var(--accent-gold);
+}
+
+.badge-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.badge-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.badge-requirement {
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* Ledger Table Styles */
+.table-container {
+  overflow-x: auto;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.ledger-table th {
+  border-bottom: 1px solid var(--card-border);
+  padding: 12px 16px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ledger-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.ledger-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.005);
+}
+
+.ledger-xp {
+  color: var(--color-green);
+  font-weight: 500;
+}
+
+/* Responsive Styles */
+@media (max-width: 750px) {
+  .points-grid {
+    grid-template-columns: 1fr;
+  }
+  .points-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .xp-progress-container {
+    width: 100%;
+  }
+}

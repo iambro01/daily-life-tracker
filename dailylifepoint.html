@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Life Tracker - Points Ledger</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Google Material Symbols -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,200..300,0..1,0&display=block">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="dailylifepoint.css">
+</head>
+<body>
+
+  <!-- Floating Capsule Header -->
+  <header class="capsule-header">
+    <div class="header-logo">
+      <span class="material-symbols-outlined" style="font-size: 26px; color: var(--accent-cyan);">circle</span>
+    </div>
+    <nav class="nav-links">
+      <a href="dailylifehome.html" class="nav-btn">Home</a>
+      <a href="dailylifeai.html" class="nav-btn">AI Summarize</a>
+      <a href="dailylifepoint.html" class="nav-btn active">Points</a>
+    </nav>
+    <div class="user-menu">
+      <span class="user-email" id="user-email-display">Local Tracker</span>
+      <button class="logout-btn" onclick="resetAllData()">Reset Data</button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- Gamification Banner -->
+    <section class="points-banner">
+      <div class="level-showcase">
+        <div class="level-badge" id="level-badge-number">1</div>
+        <div class="level-info">
+          <span class="level-title">Current Level</span>
+          <span class="level-desc" id="level-title-name">Novice Tracker</span>
+        </div>
+      </div>
+      <div class="xp-progress-container">
+        <div class="xp-labels">
+          <span class="xp-current" id="xp-text-detail">0 / 300 XP</span>
+          <span class="xp-percent" id="xp-percent-detail">0% Completed</span>
+        </div>
+        <div class="xp-bar-bg">
+          <div class="xp-bar-fill" id="xp-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quests & Badges Grid -->
+    <div class="points-grid">
+
+      <!-- Left Column: Daily Quests -->
+      <section class="card quests-card">
+        <h2 class="section-title">
+          <span class="material-symbols-outlined" style="font-size: 20px; vertical-align: middle; margin-right: 6px;">swords</span>Today's Quests
+        </h2>
+        <div class="quests-list" id="quests-list">
+          
+          <div class="quest-item" id="quest-morning-check">
+            <span class="quest-status-icon material-symbols-outlined">circle</span>
+            <div class="quest-details">
+              <span class="quest-title">Log Morning (10h) Period</span>
+              <span class="quest-reward">+30 XP</span>
+            </div>
+          </div>
+
+          <div class="quest-item" id="quest-night-check">
+            <span class="quest-status-icon material-symbols-outlined">circle</span>
+            <div class="quest-details">
+              <span class="quest-title">Log Night (10h) Period</span>
+              <span class="quest-reward">+30 XP</span>
+            </div>
+          </div>
+
+          <div class="quest-item" id="quest-notes-count">
+            <span class="quest-status-icon material-symbols-outlined">circle</span>
+            <div class="quest-details">
+              <span class="quest-title">Reflective (Write notes in 3+ categories)</span>
+              <span class="quest-reward">+45 XP</span>
+            </div>
+          </div>
+
+          <div class="quest-item" id="quest-both-check">
+            <span class="quest-status-icon material-symbols-outlined">circle</span>
+            <div class="quest-details">
+              <span class="quest-title">Full Day Checklist Complete</span>
+              <span class="quest-reward">+50 XP</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Right Column: Achievements -->
+      <section class="card achievements-card">
+        <h2 class="section-title">
+          <span class="material-symbols-outlined" style="font-size: 20px; vertical-align: middle; margin-right: 6px;">workspace_premium</span>Achievements Unlocked
+        </h2>
+        <div class="achievements-grid" id="achievements-grid">
+          
+          <div class="achievement-badge locked" id="badge-first-check">
+            <span class="badge-icon material-symbols-outlined">eco</span>
+            <span class="badge-name">First Log</span>
+            <span class="badge-requirement">Record any category rating</span>
+          </div>
+
+          <div class="achievement-badge locked" id="badge-consistent">
+            <span class="badge-icon material-symbols-outlined">local_fire_department</span>
+            <span class="badge-name">Streaker</span>
+            <span class="badge-requirement">Maintain a 3-day streak</span>
+          </div>
+
+          <div class="achievement-badge locked" id="badge-work-peak">
+            <span class="badge-icon material-symbols-outlined">laptop_mac</span>
+            <span class="badge-name">Deep Work</span>
+            <span class="badge-requirement">Work rating >= 8</span>
+          </div>
+
+          <div class="achievement-badge locked" id="badge-mindful-peak">
+            <span class="badge-icon material-symbols-outlined">spa</span>
+            <span class="badge-name">Inner Calm</span>
+            <span class="badge-requirement">Mental Health >= 8</span>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Points Log / Ledger Card -->
+    <section class="card ledger-card">
+      <h2 class="section-title">
+        <span class="material-symbols-outlined" style="font-size: 20px; vertical-align: middle; margin-right: 6px;">description</span>Points History Ledger
+      </h2>
+      <div class="table-container">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Date/Time</th>
+              <th>Action / Event</th>
+              <th>XP Earned</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-body">
+            <!-- Dynamically populated -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="dailylifepoint.js"></script>
+</body>
+</html>
